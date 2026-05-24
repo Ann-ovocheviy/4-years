@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Blurred background that fills the whole viewport */
+.bg-blur {
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    background: url('drawing.jpg') center / cover no-repeat;
+    filter: blur(10px);
+    z-index: 0;
+}
+
+/* Sharp center image — sits on top of the blur */
+.bg-sharp {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    width: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Статична кола в кутку */
+.coke-bottle {
+    position: absolute;
+    bottom: 6%;
+    left: 21%;
+    height: 28vh;
+    width: auto;
+    z-index: 10;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+}
+
+@media (max-width: 768px) {
+    .coke-bottle {
+        left: 0;
+        bottom: 4%;
+        height: 18vh;
+    }
+}
+
+/* Головний контейнер */
+.card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 90%;
+    max-width: 387px;
+    z-index: 10;
+}
+
+.question-box {
+    background: rgba(110, 114, 111, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #ffffff;
+    padding: 48px 30px;
+    border-radius: 24px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 500;
+    width: 100%;
+    min-height: 169px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* Кнопки розташовані горизонтально поряд */
+.buttons-layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.btn {
+    background: rgba(110, 114, 111, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 14px 28px;
+    width: auto;
+    min-width: 120px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.btn:hover {
+    background: rgba(110, 114, 111, 0.75);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* --- МАГІЯ ТА АНІМАЦІЇ --- */
+
+/* Клас для кнопки, що тікає (крок 9) */
+.runaway {
+    position: fixed !important; 
+    transition: left 0.3s ease-out, top 0.3s ease-out;
+    z-index: 100;
+    margin: 0 !important;
+}
+
+/* Анімація розчинення із зірочками (крок 6) */
+.dissolve-stars {
+    animation: dissolve 0.6s forwards;
+    pointer-events: none;
+}
+
+@keyframes dissolve {
+    0% { transform: scale(1); opacity: 1; filter: blur(0); }
+    40% { transform: scale(1.1); filter: blur(2px); }
+    100% { transform: scale(0); opacity: 0; filter: blur(10px); }
+}
+
+/* Самі зірочки, що з'являються поверх елемента */
+.dissolve-stars::after {
+    content: "✨✨✨";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    opacity: 0;
+    animation: show-stars 0.6s forwards;
+}
+
+@keyframes show-stars {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+}
