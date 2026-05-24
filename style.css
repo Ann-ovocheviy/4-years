@@ -54,7 +54,7 @@ body {
 @media (max-width: 768px) {
     .coke-bottle {
         left: 0;
-        bottom: 4%;
+        bottom: 10%;
         height: 18vh;
     }
 }
